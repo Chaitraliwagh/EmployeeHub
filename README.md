@@ -336,7 +336,7 @@ PUT /api/performance/{employeeId}
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/employee-management-system.git
+git clone https://github.com/Chaitraliwagh/EmployeeHub.git
 
 cd employee-management-system
 ```
@@ -349,7 +349,7 @@ cd employee-management-system
 * Create a database:
 
 ```sql
-CREATE DATABASE employee_management_system;
+CREATE DATABASE ems;
 ```
 
 * Update Spring Boot configuration:
