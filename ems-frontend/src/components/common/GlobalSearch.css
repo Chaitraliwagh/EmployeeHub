@@ -1,0 +1,119 @@
+.ems-global-search {
+  position: relative;
+  flex: 1;
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 38px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-faint);
+  background: var(--surface-alt);
+}
+.ems-global-search:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-light);
+  background: var(--surface);
+}
+.ems-global-search-icon {
+  flex-shrink: 0;
+}
+.ems-global-search-input {
+  border: none;
+  outline: none;
+  background: none;
+  flex: 1;
+  font-size: 0.86rem;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+.ems-global-search-input::placeholder {
+  color: var(--text-faint);
+}
+
+.ems-global-search-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  min-width: 300px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 6px;
+}
+.ems-global-search-empty {
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 0.84rem;
+}
+.ems-global-search-group {
+  padding: 4px 0;
+}
+.ems-global-search-group + .ems-global-search-group {
+  border-top: 1px solid var(--border-soft);
+  margin-top: 4px;
+  padding-top: 8px;
+}
+.ems-global-search-group-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  padding: 4px 10px 6px;
+}
+.ems-global-search-result {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: none;
+  background: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  font-size: 0.86rem;
+}
+.ems-global-search-result:hover {
+  background: var(--surface-alt);
+}
+.ems-global-search-result svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+.ems-global-search-avatar {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+.ems-global-search-result-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.ems-global-search-result-text span {
+  font-size: 0.74rem;
+}
+
+@media (max-width: 900px) {
+  .ems-global-search {
+    display: none;
+  }
+}

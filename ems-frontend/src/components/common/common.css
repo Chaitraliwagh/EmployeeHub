@@ -1,0 +1,214 @@
+/* ---------- Modal ---------- */
+.ems-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 33, 62, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 16px;
+}
+.ems-modal {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 32px 28px 24px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  text-align: center;
+}
+.ems-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ems-modal-close:hover {
+  background: var(--border-soft);
+  color: var(--text);
+}
+.ems-modal-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 1.4rem;
+}
+.ems-modal-icon-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.ems-modal-icon-primary {
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.ems-modal h3 {
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+.ems-modal p {
+  margin-bottom: 22px;
+  font-size: 0.92rem;
+}
+.ems-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.ems-modal-actions .ems-btn {
+  flex: 1;
+}
+.ems-modal-form {
+  max-width: 460px;
+  text-align: left;
+}
+.ems-modal-form .ems-modal-actions {
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.ems-modal-form .ems-modal-actions .ems-btn {
+  flex: none;
+}
+
+/* ---------- Empty state ---------- */
+.ems-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 24px;
+}
+.ems-empty-state-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--brand-light);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.ems-empty-state h3 {
+  margin-bottom: 6px;
+}
+.ems-empty-state p {
+  max-width: 360px;
+  margin: 0 auto 20px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Skeleton ---------- */
+.ems-skeleton-bar {
+  display: inline-block;
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--border-soft) 25%, #e7e9f2 37%, var(--border-soft) 63%);
+  background-size: 400% 100%;
+  animation: ems-shimmer 1.4s ease infinite;
+}
+@keyframes ems-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---------- Pagination ---------- */
+.ems-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 4px 4px;
+}
+.ems-pagination-summary {
+  font-size: 0.85rem;
+}
+.ems-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ems-page-btn {
+  min-width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.ems-page-btn:hover {
+  background: var(--border-soft);
+}
+.ems-page-btn.active {
+  background: var(--brand);
+  color: #fff;
+}
+.ems-page-ellipsis {
+  color: var(--text-faint);
+  padding: 0 2px;
+}
+.ems-page-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+.ems-page-size .ems-select {
+  width: auto;
+  padding: 6px 10px;
+}
+
+/* ---------- Spinner ---------- */
+.ems-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--border);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: ems-spin 0.7s linear infinite;
+}
+.ems-spinner-lg {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+}
+@keyframes ems-spin {
+  to { transform: rotate(360deg); }
+}
+.ems-loading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 80px 20px;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+.ems-quick-actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}

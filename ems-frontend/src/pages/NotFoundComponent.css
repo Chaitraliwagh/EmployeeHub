@@ -1,0 +1,32 @@
+.ems-notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: calc(100vh - var(--topbar-h) - 60px);
+  padding: 40px 20px;
+}
+.ems-notfound-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--danger-bg);
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.ems-notfound h1 {
+  font-size: 4rem;
+  color: var(--brand);
+  line-height: 1;
+}
+.ems-notfound h2 {
+  margin: 8px 0 6px;
+}
+.ems-notfound p {
+  max-width: 380px;
+  margin-bottom: 22px;
+}

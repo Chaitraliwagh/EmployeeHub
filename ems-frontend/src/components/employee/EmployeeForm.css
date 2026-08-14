@@ -1,0 +1,43 @@
+.ems-employee-form {
+  padding: 28px clamp(18px, 3vw, 34px);
+  max-width: 860px;
+  margin: 0 auto;
+}
+.ems-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+.ems-field-wide {
+  grid-column: 1 / -1;
+}
+.ems-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 20px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ems-form-actions-right {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .ems-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .ems-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .ems-form-actions-right {
+    justify-content: stretch;
+  }
+  .ems-form-actions-right .ems-btn {
+    flex: 1;
+  }
+}

@@ -1,0 +1,11 @@
+.ems-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(16px, 3vw, 32px);
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  flex-wrap: wrap;
+  gap: 6px;
+}

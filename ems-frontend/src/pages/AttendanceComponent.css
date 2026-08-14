@@ -1,0 +1,13 @@
+.ems-attendance-rate-bar {
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+.ems-attendance-rate-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand), var(--success));
+  border-radius: var(--radius-pill);
+  transition: width 0.5s ease;
+}

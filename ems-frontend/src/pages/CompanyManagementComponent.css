@@ -1,0 +1,11 @@
+.ems-company-website {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-faint, #888);
+  margin-top: 2px;
+}
+.ems-company-website:hover {
+  color: var(--brand);
+}

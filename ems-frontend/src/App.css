@@ -1,0 +1,10 @@
+/* App-level layout tweaks live in theme.css (.app-shell, .app-main, .app-content).
+   This file is kept for any App-scoped overrides. */
+.ems-page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  color: var(--text-faint, #888);
+  font-size: 0.95rem;
+}

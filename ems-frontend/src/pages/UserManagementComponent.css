@@ -1,0 +1,15 @@
+.ems-user-summary { display: flex; gap: 16px; flex-wrap: wrap; }
+.ems-user-stat { display: flex; align-items: center; gap: 12px; min-width: 210px; padding: 16px 20px; }
+.ems-user-stat > svg { color: var(--brand); font-size: 1.35rem; }
+.ems-user-stat strong, .ems-user-stat span { display: block; }
+.ems-user-stat strong { font-size: 1.25rem; }
+.ems-user-stat span { color: var(--text-soft); font-size: .82rem; margin-top: 2px; }
+.ems-user-role { display: inline-flex; padding: 4px 8px; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .03em; }
+.ems-user-role-admin { background: #ede9fe; color: #6d28d9; }
+.ems-user-role-hr { background: #dbeafe; color: #1d4ed8; }
+.ems-user-role-employee { background: #dcfce7; color: #15803d; }
+.ems-user-you { margin-left: 8px; color: var(--brand); font-size: .76rem; font-weight: 700; }
+.ems-user-help { color: var(--text-faint); font-size: .78rem; margin: 6px 0 0; }
+.ems-user-modal { max-width: 500px; }
+.ems-user-modal .ems-card-header { margin-bottom: 16px; }
+@media (max-width: 600px) { .ems-user-stat { flex: 1; } }

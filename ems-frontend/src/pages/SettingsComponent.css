@@ -1,0 +1,53 @@
+.ems-settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.ems-settings-card {
+  min-width: 0;
+}
+
+.ems-card-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ems-settings-body {
+  padding: 4px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ems-settings-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 4px;
+}
+.ems-settings-profile-row strong {
+  font-size: 0.95rem;
+}
+
+.ems-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+.ems-settings-row strong {
+  font-size: 0.86rem;
+  display: block;
+}
+.ems-settings-row p {
+  font-size: 0.76rem;
+}
+
+@media (max-width: 900px) {
+  .ems-settings-grid {
+    grid-template-columns: 1fr;
+  }
+}

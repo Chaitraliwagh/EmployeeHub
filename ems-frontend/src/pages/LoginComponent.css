@@ -1,0 +1,42 @@
+.ems-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ems-login-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface, #fff);
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.ems-login-card h2 {
+  margin: 0 0 4px;
+}
+
+.ems-input-icon-wrap {
+  position: relative;
+}
+
+.ems-input-icon-wrap .ems-input {
+  padding-left: 34px;
+  width: 100%;
+}
+
+.ems-input-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-faint, #888);
+  pointer-events: none;
+}
+
+.ems-auth-switch { margin: 18px 0 0; text-align: center; color: var(--text-soft, #667085); font-size: 0.88rem; }
+.ems-auth-switch a { color: var(--brand, #4f46e5); font-weight: 700; text-decoration: none; }
+.ems-auth-switch a:hover { text-decoration: underline; }

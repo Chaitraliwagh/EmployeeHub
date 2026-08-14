@@ -1,0 +1,193 @@
+/* ---------- Shared page scaffolding (used by List/Add/Edit/Dashboard) ---------- */
+.ems-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ems-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ems-page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 6px;
+}
+.ems-page-header h2 {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+/* ---------- Toolbar ---------- */
+.ems-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  flex-wrap: wrap;
+}
+.ems-search-box {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-faint);
+}
+.ems-search-box:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-light);
+}
+.ems-toolbar-select {
+  width: auto;
+  min-width: 160px;
+}
+
+/* ---------- Table ---------- */
+.ems-table-card {
+  padding: 0;
+  overflow: hidden;
+}
+.ems-table-scroll {
+  overflow-x: auto;
+}
+.ems-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+.ems-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-alt);
+  text-align: left;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  font-weight: 700;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  z-index: 1;
+}
+.ems-table thead th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.ems-table thead th.sortable:hover {
+  color: var(--brand);
+}
+.ems-table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  vertical-align: middle;
+}
+.ems-table tbody tr {
+  transition: background 0.12s ease;
+}
+.ems-table tbody tr:hover {
+  background: var(--surface-alt);
+}
+.ems-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ems-employee-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ems-employee-name {
+  font-weight: 600;
+  color: var(--text);
+}
+.ems-contact-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+.ems-contact-cell span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ems-table-actions-col {
+  width: 130px;
+}
+.ems-table-checkbox-col {
+  width: 44px;
+}
+.ems-row-actions {
+  display: flex;
+  gap: 8px;
+}
+.ems-btn-danger-outline:hover:not(:disabled) {
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+  background: var(--danger-bg) !important;
+}
+
+.ems-table tbody tr.is-selected {
+  background: var(--brand-light);
+}
+
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+/* ---------- Bulk selection bar ---------- */
+.ems-bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+.ems-bulk-bar span {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.ems-bulk-bar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- Refresh spin ---------- */
+.ems-spin-icon {
+  animation: ems-spin 0.9s linear infinite;
+}
+
+.ems-skeleton-row td {
+  padding: 16px 18px;
+}
+
+@media (max-width: 700px) {
+  .ems-page-header {
+    align-items: flex-start;
+  }
+  .ems-toolbar-select {
+    flex: 1;
+    min-width: 140px;
+  }
+}

@@ -1,0 +1,78 @@
+.ems-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.ems-dept-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ems-dept-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ems-dept-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: var(--radius-md);
+  background: var(--brand-light);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ems-dept-card-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ems-dept-card-title strong {
+  font-size: 1rem;
+  font-family: var(--font-display);
+}
+.ems-dept-card-title span {
+  font-size: 0.76rem;
+  margin-top: 2px;
+}
+
+.ems-dept-description {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.ems-dept-stats {
+  display: flex;
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+.ems-dept-stats > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+.ems-dept-stats svg {
+  color: var(--brand);
+}
+.ems-dept-stats strong {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.ems-dept-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
