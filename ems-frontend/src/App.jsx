@@ -8,7 +8,7 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import LoginComponent from './pages/LoginComponent';
 import RegisterComponent from './pages/RegisterComponent';
-
+import AiAssistantWidget from './components/common/AiAssistantWidget';
 
 import { ThemeProvider } from './hooks/ThemeContext';
 import { useTheme } from './hooks/useTheme';
@@ -19,8 +19,9 @@ import FooterComponent from './components/FooterComponent';
 
 // ADD this instead, near your other imports:
 import { lazy, Suspense, useState } from 'react';
+const HrRegisterComponent = lazy(() => import('./pages/HrRegisterComponent'));
 const CompanyManagementComponent = lazy(() => import('./pages/CompanyManagementComponent'));
-
+const AdminLoginComponent = lazy(() => import('./pages/AdminLoginComponent'));
 const DashboardComponent = lazy(() => import('./pages/DashboardComponent'));
 const ListEmployeeComponent = lazy(() => import('./components/ListEmployeeComponent'));
 const EmployeeComponent = lazy(() => import('./components/EmployeeComponent'));
@@ -35,6 +36,8 @@ const SettingsComponent = lazy(() => import('./pages/SettingsComponent'));
 const EmployeeWorkspaceComponent = lazy(() => import('./pages/EmployeeWorkspaceComponent'));
 const UserManagementComponent = lazy(() => import('./pages/UserManagementComponent'));
 const NotFoundComponent = lazy(() => import('./pages/NotFoundComponent'));
+const GetStartedComponent = lazy(() => import('./pages/GetStartedComponent'));
+const HomeComponent = lazy(() => import('./pages/HomeComponent'));
 
 import './App.css';
 import './components/common/common.css';
@@ -74,20 +77,19 @@ function AnimatedRoutes() {
       >
         <Suspense fallback={<div className="ems-page-loading">Loading…</div>}>
           <Routes location={location}>
-            <Route path="/" element={<ProtectedRoute roles={['ADMIN', 'HR']}><DashboardComponent /></ProtectedRoute>} />
-            <Route path="/employees" element={<ProtectedRoute roles={['ADMIN', 'HR']}><ListEmployeeComponent /></ProtectedRoute>} />
-            <Route path="/employees/:id" element={<ProtectedRoute roles={['ADMIN', 'HR']}><EmployeeProfileComponent /></ProtectedRoute>} />
-            <Route path="/add-employee" element={<ProtectedRoute roles={['ADMIN', 'HR']}><EmployeeComponent /></ProtectedRoute>} />
-            <Route path="/edit-employee/:id" element={<ProtectedRoute roles={['ADMIN', 'HR']}><EditEmployeeComponent /></ProtectedRoute>} />
-            <Route path="/departments" element={<ProtectedRoute roles={['ADMIN', 'HR']}><DepartmentsComponent /></ProtectedRoute>} />
-            <Route path="/attendance" element={<ProtectedRoute roles={['ADMIN', 'HR']}><AttendanceComponent /></ProtectedRoute>} />
-            <Route path="/leave" element={<ProtectedRoute roles={['ADMIN', 'HR']}><LeaveManagementComponent /></ProtectedRoute>} />
-            <Route path="/performance" element={<ProtectedRoute roles={['ADMIN', 'HR']}><PerformanceComponent /></ProtectedRoute>} />
-            <Route path="/reports" element={<ProtectedRoute roles={['ADMIN', 'HR']}><ReportsComponent /></ProtectedRoute>} />
+            <Route path="/" element={<ProtectedRoute roles={['ADMIN', 'HR']}><HomeComponent /></ProtectedRoute>} />
+            <Route path="/employees" element={<ProtectedRoute roles={['HR']}><ListEmployeeComponent /></ProtectedRoute>} />
+            <Route path="/employees/:id" element={<ProtectedRoute roles={['HR']}><EmployeeProfileComponent /></ProtectedRoute>} />
+            <Route path="/add-employee" element={<ProtectedRoute roles={['HR']}><EmployeeComponent /></ProtectedRoute>} />
+            <Route path="/edit-employee/:id" element={<ProtectedRoute roles={['HR']}><EditEmployeeComponent /></ProtectedRoute>} />
+            <Route path="/departments" element={<ProtectedRoute roles={['HR']}><DepartmentsComponent /></ProtectedRoute>} />
+            <Route path="/attendance" element={<ProtectedRoute roles={['HR']}><AttendanceComponent /></ProtectedRoute>} />
+            <Route path="/leave" element={<ProtectedRoute roles={['HR']}><LeaveManagementComponent /></ProtectedRoute>} />
+            <Route path="/performance" element={<ProtectedRoute roles={['HR']}><PerformanceComponent /></ProtectedRoute>} />
+            <Route path="/reports" element={<ProtectedRoute roles={['HR']}><ReportsComponent /></ProtectedRoute>} />
             <Route path="/settings" element={<ProtectedRoute roles={['ADMIN', 'HR']}><SettingsComponent /></ProtectedRoute>} />
             <Route path="/my-workspace" element={<ProtectedRoute roles={['EMPLOYEE']}><EmployeeWorkspaceComponent /></ProtectedRoute>} />
             <Route path="/users" element={<ProtectedRoute roles={['ADMIN']}><UserManagementComponent /></ProtectedRoute>} />
-            
             <Route path="/companies" element={<ProtectedRoute roles={['ADMIN']}><CompanyManagementComponent /></ProtectedRoute>} />
             <Route path="*" element={<NotFoundComponent />} />
           </Routes>
@@ -130,6 +132,8 @@ function Shell() {
         </main>
         <FooterComponent />
       </div>
+
+      <AiAssistantWidget />
     </div>
   );
 }
@@ -157,6 +161,30 @@ function App() {
             <Routes>
               <Route path="/login" element={<LoginComponent />} />
               <Route path="/register" element={<RegisterComponent />} />
+              <Route
+                path="/admin-login"
+                element={
+                  <Suspense fallback={<div className="ems-page-loading">Loading…</div>}>
+                    <AdminLoginComponent />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/register-hr"
+                element={
+                  <Suspense fallback={<div className="ems-page-loading">Loading…</div>}>
+                    <HrRegisterComponent />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/get-started"
+                element={
+                  <Suspense fallback={<div className="ems-page-loading">Loading…</div>}>
+                    <GetStartedComponent />
+                  </Suspense>
+                }
+              />
               <Route
                 path="/*"
                 element={

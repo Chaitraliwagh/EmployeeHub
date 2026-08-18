@@ -68,6 +68,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/employees/invitations/**").permitAll()
                         .requestMatchers("/uploads/**").permitAll()
                         // Everything else now requires a valid JWT.
                         // Specific role rules live on each controller method below.

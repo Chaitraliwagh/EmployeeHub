@@ -1,42 +1,82 @@
-.ems-login-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
 .ems-login-card {
-  width: 100%;
-  max-width: 360px;
-  background: var(--surface, #fff);
-  border-radius: 14px;
-  padding: 32px 28px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 36px 32px;
+  
 }
 
 .ems-login-card h2 {
-  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
 }
 
 .ems-input-icon-wrap {
   position: relative;
 }
-
 .ems-input-icon-wrap .ems-input {
   padding-left: 34px;
   width: 100%;
 }
-
 .ems-input-icon {
   position: absolute;
   left: 10px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--text-faint, #888);
+  color: var(--text-faint);
   pointer-events: none;
 }
 
-.ems-auth-switch { margin: 18px 0 0; text-align: center; color: var(--text-soft, #667085); font-size: 0.88rem; }
-.ems-auth-switch a { color: var(--brand, #4f46e5); font-weight: 700; text-decoration: none; }
-.ems-auth-switch a:hover { text-decoration: underline; }
+.ems-auth-switch {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+.ems-auth-switch a {
+  font-weight: 600;
+  
+}
+.ems-login-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-soft, rgba(0, 0, 0, 0.04));
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.ems-login-tab {
+  flex: 1;
+  padding: 9px 0;
+  border: none;
+  background: transparent;
+  border-radius: calc(var(--radius-md) - 2px);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ems-login-tab.active {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.08));
+}
+
+.ems-login-card-tabbed {
+  margin-top: 0;
+}
+.ems-auth-admin-link {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+.ems-auth-admin-link a { color: var(--text-soft); }

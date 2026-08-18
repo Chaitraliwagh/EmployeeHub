@@ -5,7 +5,7 @@ import { listEmployees } from '../../services/EmployeeService';
 import { getInitials, getAvatarColor } from '../../utils/avatarColor';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import './GlobalSearch.css';
-
+import { useAuth } from '../../context/AuthContext';
 const SECTIONS = [
   { label: 'Dashboard', path: '/', icon: FiGrid },
   { label: 'Employees', path: '/employees', icon: FiUser },
@@ -19,17 +19,21 @@ const SECTIONS = [
 
 const GlobalSearch = () => {
   const navigate = useNavigate();
+  const { role } = useAuth();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [employees, setEmployees] = useState([]);
   const containerRef = useRef(null);
 
+  const canSearchEmployees = role === 'ADMIN' || role === 'HR';
+
   useEffect(() => {
+    if (!canSearchEmployees) return; // Employees don't have list access — avoid the 403 entirely
     // Loaded once, in the background — search works instantly without
     // a spinner once this resolves.
     listEmployees().then((res) => setEmployees(res.data ?? [])).catch(() => {});
-  }, []);
-
+  }, [canSearchEmployees]);
+  
   useEffect(() => {
     if (!open) return undefined;
     const handleClickOutside = (e) => {

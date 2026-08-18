@@ -60,5 +60,17 @@ public class CompanyController {
         return ResponseEntity.ok(toDto(companyRepository.save(company)));
     }
 
-    private CompanyDto toDto(Company company) { CompanyDto dto = new CompanyDto(); dto.setId(company.getId()); dto.setName(company.getName()); dto.setCode(company.getCode()); dto.setBusinessEmail(company.getBusinessEmail()); dto.setWebsite(company.getWebsite()); dto.setStatus(company.getStatus()); return dto; }
+    private CompanyDto toDto(Company company) {
+        CompanyDto dto = new CompanyDto();
+        dto.setId(company.getId());
+        dto.setName(company.getName());
+        dto.setCode(company.getCode());
+        dto.setBusinessEmail(company.getBusinessEmail());
+        dto.setWebsite(company.getWebsite());
+        dto.setContactName(company.getContactName());
+        dto.setContactPhone(company.getContactPhone());
+        dto.setContactDesignation(company.getContactDesignation());
+        dto.setStatus(company.getStatus());
+        return dto;
+    }
 }

@@ -1,15 +1,20 @@
 import { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { FiLock, FiUser } from 'react-icons/fi';
 import { login as loginRequest } from '../services/AuthService';
 import { useAuth } from '../context/AuthContext';
+import AuthLayout from '../components/common/AuthLayout';
 import './LoginComponent.css';
 
 const LoginComponent = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { login } = useAuth();
+
+  const audience = searchParams.get('as') === 'hr' ? 'hr' : 'employee';
+  const setAudience = (value) => setSearchParams({ as: value });
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -26,22 +31,46 @@ const LoginComponent = () => {
       .then((data) => {
         login(data); // { token, username, role, employeeId }
         toast.success(`Welcome back, ${data.username}.`);
-        const redirectTo = location.state?.from ?? (data.role === 'EMPLOYEE' ? '/my-workspace' : '/');
+        const redirectTo = location.state?.from ?? '/';
         navigate(redirectTo, { replace: true });
       })
       .catch((err) => {
-        console.error('Login failed', err);
-        setError(err.response?.status === 401 ? 'Incorrect username or password.' : (err.friendlyMessage || 'Login failed.'));
+        setError(err.response?.status === 401 ? 'Incorrect username or password.' : (err.response?.data || err.friendlyMessage || 'Login failed.'));
       })
       .finally(() => setSubmitting(false));
   };
 
   return (
-    <div className="ems-login-page">
+    <AuthLayout
+      title={audience === 'hr' ? 'Welcome back, HR' : 'Welcome back'}
+      subtitle={audience === 'hr'
+        ? "Sign in to manage your company's employees, attendance, and leave."
+        : 'Sign in to view your attendance, leave balance, and profile.'}
+    >
       <form className="ems-login-card" onSubmit={handleSubmit}>
-        <h2>Nimbus HR</h2>
-        <p className="text-soft" style={{ marginBottom: 20 }}>Sign in to continue</p>
+        <div className="ems-login-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={audience === 'employee'}
+            className={`ems-login-tab ${audience === 'employee' ? 'active' : ''}`}
+            onClick={() => setAudience('employee')}
+          >
+            Employee
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={audience === 'hr'}
+            className={`ems-login-tab ${audience === 'hr' ? 'active' : ''}`}
+            onClick={() => setAudience('hr')}
+          >
+            HR
+          </button>
+        </div>
 
+        <h2>{audience === 'hr' ? 'HR Sign In' : 'Employee Sign In'}</h2>
+        <p className="text-soft" style={{ marginBottom: 20 }}>Enter your credentials to continue</p>
         <div className="ems-field">
           <label className="ems-label" htmlFor="username">Username</label>
           <div className="ems-input-icon-wrap">
@@ -72,14 +101,20 @@ const LoginComponent = () => {
           </div>
         </div>
 
-        {error && <div className="ems-error-text" style={{ marginBottom: 12 }}>{error}</div>}
+        {error && <div className="ems-error-text" style={{ marginBottom: 12 }}>{typeof error === 'string' ? error : 'Something went wrong.'}</div>}
 
         <button type="submit" className="ems-btn ems-btn-primary" disabled={submitting} style={{ width: '100%' }}>
           {submitting ? 'Signing in…' : 'Sign in'}
         </button>
-        <p className="ems-auth-switch">New employee? <Link to="/register">Create your account</Link></p>
+
+        {audience === 'employee' ? (
+          <p className="ems-auth-switch">Got an invite link from HR? <Link to="/register">Activate your account</Link></p>
+        ) : (
+          <p className="ems-auth-switch">New company? <Link to="/register-hr">Register your business</Link></p>
+        )}
       </form>
-    </div>
+      <p className="ems-auth-admin-link">Platform administrator? <Link to="/admin-login">Sign in here</Link></p>
+    </AuthLayout>
   );
 };
 

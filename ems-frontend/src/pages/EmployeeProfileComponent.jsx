@@ -48,9 +48,6 @@ const EmployeeProfileComponent = () => {
   const fileInputRef = useRef(null);
 
   useEffect(() => {
-    // Intentional fetch-on-mount/id-change; loading/error flags reset
-    // synchronously so the UI doesn't flash stale data while it loads.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     setLoadError(false);
     getEmployeeById(id)

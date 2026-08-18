@@ -12,5 +12,8 @@ public class CompanyDto {
     private String code;
     private String businessEmail;
     private String website;
+    private String contactName;
+    private String contactPhone;
+    private String contactDesignation;
     private CompanyStatus status;
 }

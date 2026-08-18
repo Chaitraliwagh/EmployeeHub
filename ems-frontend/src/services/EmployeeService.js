@@ -1,7 +1,8 @@
 import apiClient from "./apiClient";
 
 const EMPLOYEES_PATH = "/employees";
-
+export const createInvite = (employeeId) => apiClient.post(`${EMPLOYEES_PATH}/${employeeId}/invite`);
+export const previewInvite = (token) => apiClient.get(`${EMPLOYEES_PATH}/invitations/${token}`);
 export const listEmployees = () => apiClient.get(EMPLOYEES_PATH);
 export const createEmployee = (employee) => apiClient.post(EMPLOYEES_PATH, employee);
 export const getEmployeeById = (employeeId) => apiClient.get(`${EMPLOYEES_PATH}/${employeeId}`);

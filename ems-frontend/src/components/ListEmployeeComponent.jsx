@@ -15,13 +15,14 @@ import {
   FiRefreshCw,
   FiX,
 } from 'react-icons/fi';
-import { listEmployees, deleteEmployee } from '../services/EmployeeService';
+import { listEmployees, deleteEmployee, createInvite } from '../services/EmployeeService';
 import Avatar from './common/Avatar';
 import StatusBadge from './common/StatusBadge';
 import ConfirmModal from './common/ConfirmModal';
 import EmptyState from './common/EmptyState';
 import TableSkeleton from './common/TableSkeleton';
 import Pagination from './common/Pagination';
+import InviteModal from './common/InviteModal';
 import { debounce, formatDate } from '../utils/format';
 import { exportToCsv } from '../utils/csvExport';
 import { getSettings } from '../services/SettingsService';
@@ -71,6 +72,8 @@ const ListEmployeeComponent = () => {
   const [selected, setSelected] = useState(() => new Set());
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [bulkDeleting, setBulkDeleting] = useState(false);
+
+  const [activeInvite, setActiveInvite] = useState(null);
 
   const debouncedSetSearch = useMemo(() => debounce(setSearch, 300), []);
 
@@ -222,6 +225,12 @@ const ListEmployeeComponent = () => {
     toast.success(`Exported ${sorted.length} employee${sorted.length === 1 ? '' : 's'} to CSV.`);
   };
 
+  const handleInvite = (emp) => {
+    createInvite(emp.id)
+      .then((res) => setActiveInvite(res.data))
+      .catch((error) => toast.error(error.friendlyMessage || 'Could not create an invite.'));
+  };
+
   return (
     <div className="ems-page">
       <div className="ems-page-header">
@@ -352,7 +361,7 @@ const ListEmployeeComponent = () => {
                       </div>
                     </div>
                   </td>
-                  <td className="text-mono" style={{ fontSize: '0.82rem' }}>#{emp.id}</td>
+                  <td className="text-mono" style={{ fontSize: '0.82rem' }}>{emp.employeeCode || `#${emp.id}`}</td>
                   <td>
                     <div className="ems-contact-cell">
                       <span><FiMail size={13} /> {emp.email}</span>
@@ -380,6 +389,14 @@ const ListEmployeeComponent = () => {
                         title="Edit employee"
                       >
                         <FiEdit2 size={14} />
+                      </button>
+                      <button
+                        className="ems-btn ems-btn-outline ems-btn-icon ems-btn-sm"
+                        onClick={() => handleInvite(emp)}
+                        aria-label="Invite"
+                        title="Send activation invite"
+                      >
+                        <FiMail size={14} />
                       </button>
                       <button
                         className="ems-btn ems-btn-outline ems-btn-icon ems-btn-sm ems-btn-danger-outline"
@@ -446,6 +463,8 @@ const ListEmployeeComponent = () => {
         onConfirm={handleBulkDelete}
         onCancel={() => setBulkDeleteOpen(false)}
       />
+
+      <InviteModal invite={activeInvite} onClose={() => setActiveInvite(null)} />
     </div>
   );
 };

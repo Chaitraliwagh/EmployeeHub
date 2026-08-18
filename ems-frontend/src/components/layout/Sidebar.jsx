@@ -17,7 +17,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import './Sidebar.css';
 
-const NAV_ITEMS = [
+const HR_NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: FiGrid, end: true },
   { to: '/employees', label: 'Employees', icon: FiUsers },
   { to: '/departments', label: 'Departments', icon: FiBriefcase },
@@ -25,6 +25,13 @@ const NAV_ITEMS = [
   { to: '/leave', label: 'Leave Management', icon: FiCalendar },
   { to: '/performance', label: 'Performance', icon: FiTrendingUp },
   { to: '/reports', label: 'Reports', icon: FiBarChart2 },
+  { to: '/settings', label: 'Settings', icon: FiSettings },
+];
+
+const ADMIN_NAV_ITEMS = [
+  { to: '/', label: 'Overview', icon: FiGrid, end: true },
+  { to: '/companies', label: 'Companies', icon: FiBriefcase },
+  { to: '/users', label: 'User Management', icon: FiShield },
   { to: '/settings', label: 'Settings', icon: FiSettings },
 ];
 
@@ -42,10 +49,7 @@ const Sidebar = ({ collapsed, onToggle, mobileOpen }) => {
   };
   const navItems = auth?.role === 'EMPLOYEE'
     ? EMPLOYEE_NAV_ITEMS
-    : [...NAV_ITEMS, ...(auth?.role === 'ADMIN' ? [
-        { to: '/companies', label: 'Companies', icon: FiBriefcase },
-        { to: '/users', label: 'User Management', icon: FiShield },
-      ] : [])];
+    : auth?.role === 'ADMIN' ? ADMIN_NAV_ITEMS : HR_NAV_ITEMS;
 
   return (
     <aside className={`ems-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
@@ -53,8 +57,8 @@ const Sidebar = ({ collapsed, onToggle, mobileOpen }) => {
         <div className="ems-sidebar-logo">N</div>
         {!collapsed && (
           <div className="ems-sidebar-brand-text">
-            <strong>Nimbus HR</strong>
-            <span>Employee Console</span>
+            <strong>EmployeeHub</strong>
+            <span>Console</span>
           </div>
         )}
       </div>
